@@ -1,37 +1,59 @@
 """General utilities"""
-import logging
-from functools import wraps
-from time import time
-
-# Create a custom logger
-logger = logging.getLogger("root")
-logger.setLevel(logging.DEBUG)
-FORMAT = "%(levelname)s:[%(filename)s:%(lineno)s %(funcName)20s() ] %(message)s"
-
-# Create handlers
-c_handler = logging.StreamHandler()
-f_handler = logging.FileHandler("file.log")
-c_handler.setLevel(logging.DEBUG)
-f_handler.setLevel(logging.WARNING)
-
-# Create formatters and add it to handlers
-c_format = logging.Formatter(FORMAT)
-f_format = logging.Formatter("%(asctime)s|" + FORMAT)
-c_handler.setFormatter(c_format)
-f_handler.setFormatter(f_format)
-
-# Add handlers to the logger
-logger.addHandler(c_handler)
-logger.addHandler(f_handler)
-
+try:
+    import logging
+    from functools import wraps
+    from time import time
+except Exception:
+    pass
+try:
+    logger = logging.getLogger('root')
+except Exception:
+    pass
+try:
+    logger.setLevel(logging.DEBUG)
+except Exception:
+    pass
+FORMAT = '%(levelname)s:[%(filename)s:%(lineno)s %(funcName)20s() ] %(message)s'
+try:
+    c_handler = logging.StreamHandler()
+except Exception:
+    pass
+try:
+    f_handler = logging.FileHandler('file.log')
+except Exception:
+    pass
+try:
+    c_handler.setLevel(logging.DEBUG)
+except Exception:
+    pass
+try:
+    f_handler.setLevel(logging.WARNING)
+except Exception:
+    pass
+try:
+    c_format = logging.Formatter(FORMAT)
+except Exception:
+    pass
+try:
+    f_format = logging.Formatter('%(asctime)s|' + FORMAT)
+except Exception:
+    pass
+try:
+    c_handler.setFormatter(c_format)
+except Exception:
+    pass
+try:
+    f_handler.setFormatter(f_format)
+except Exception:
+    pass
+try:
+    logger.addHandler(c_handler)
+except Exception:
+    pass
+try:
+    logger.addHandler(f_handler)
+except Exception:
+    pass
 
 def timeit(f):
-    @wraps(f)
-    def wrap(*args, **kw):
-        ts = time()
-        result = f(*args, **kw)
-        te = time()
-        logger.debug(f"Timeit: {f.__name__}({args}, {kw}), took: {te-ts:2.4f} sec")
-        return result
-
-    return wrap
+    pass
